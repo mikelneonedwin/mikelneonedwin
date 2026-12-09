@@ -14,27 +14,17 @@
           "updateImportsOnFileMove": {
             "enabled": "always",
           },
-          "tsserver": {
-            "maxTsServerMemory": 1024,
-          },
         },
         "javascript": {
           "updateImportsOnFileMove": {
             "enabled": "always",
-          },
-          "tsserver": {
-            "maxTsServerMemory": 1024,
           },
         },
       },
       "enable_lsp_tasks": true,
     },
     "typescript-language-server": {
-      "initialization_options": {
-        "tsserver": {
-          "maxTsServerMemory": 1024,
-        },
-      },
+      "initialization_options": {},
     },
     "tailwindcss-language-server": {
       "settings": {

@@ -488,6 +488,24 @@ else
     success "Spotify APT repository already configured."
 fi
 
+# Google Chrome
+sudo install -d -m 0755 /etc/apt/keyrings
+
+if [[ ! -f /etc/apt/keyrings/google-chrome.gpg ]]; then
+    curl -fsSL \
+        https://dl.google.com/linux/linux_signing_key.pub \
+        | sudo gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg
+    APT_REPOS_CHANGED=1
+fi
+
+if [[ ! -f /etc/apt/sources.list.d/google-chrome.list ]]; then
+    echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" \
+        | sudo tee /etc/apt/sources.list.d/google-chrome.list >/dev/null
+    APT_REPOS_CHANGED=1
+else
+    success "Google Chrome APT repository already configured."
+fi
+
 success "APT repositories ready."
 
 # ------------------------------------------------------------
@@ -688,6 +706,10 @@ SYSTEM_APT_PACKAGES=(
     gthumb
     ffmpeg
     xclip
+    sqlitebrowser
+    android-tools-adb
+    scrcpy
+    google-chrome-stable
 )
 
 APT_INSTALL_TARGETS=()
